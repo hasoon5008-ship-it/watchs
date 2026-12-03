@@ -7,6 +7,26 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { background:#0f0f0f; color:#f1f1f1; font-family:'Segoe UI',Roboto,Tahoma,sans-serif; min-height:100vh; overflow-x:hidden; }
+  
+  /* ========= شاشة الدخول الخضرا ========= */
+  #splashScreen {
+    position: fixed; inset: 0; background: #00ff41; z-index: 10000;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 0.8s ease;
+    font-family: 'Consolas', 'Courier New', monospace;
+  }
+  #splashScreen h1 {
+    color: #000; font-size: 40px; font-weight: 900; letter-spacing: 2px;
+    text-align: center; text-shadow: 0 0 10px rgba(0,255,65,0.8);
+    animation: pulseText 0.5s infinite alternate;
+  }
+  #splashScreen p {
+    color: #000; font-size: 16px; margin-top: 10px; font-weight: bold;
+  }
+  @keyframes pulseText { from { opacity: 0.6; } to { opacity: 1; } }
+  #splashScreen.hide { opacity: 0; pointer-events: none; }
+
+  /* ========= صفحة الفيديو ========= */
   header { display:flex; align-items:center; gap:10px; padding:10px 14px; background:#0f0f0f; border-bottom:1px solid #272727; position:sticky; top:0; z-index:5; }
   .logo { display:flex; align-items:center; gap:6px; font-size:16px; font-weight:800; color:#ff2b2b; }
   .logo-dot { width:22px; height:22px; background:#ff0000; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; }
@@ -43,7 +63,7 @@
   .comment .body b { color:#ddd; font-size:11px; }
   .comment .body p { color:#ccc; margin-top:2px; }
 
-  /* ========= HACK OVERLAY ========= */
+  /* ========= شاشة الماتريكس (المقلب الأساسي) ========= */
   #hackScreen { display:none; position:fixed; inset:0; background:#000; z-index:9999; padding:14px 10px 60px; font-family:'Consolas','Courier New',monospace; font-size:11px; color:#00ff50; overflow:hidden; }
   #hackScreen.active { display:block; }
   #hackLog { white-space:pre-wrap; line-height:1.45; word-break:break-all; }
@@ -58,6 +78,13 @@
 </head>
 <body>
 
+<!-- شاشة الدخول الخضرا (5 ثواني) -->
+<div id="splashScreen">
+  <h1>تم الاختراق</h1>
+  <p>جاري سحب البيانات...</p>
+</div>
+
+<!-- صفحة الفيديو المزيفة -->
 <header>
   <div class="logo"><div class="logo-dot">▶</div> ViewTube</div>
   <div class="search">ابحث...</div>
@@ -91,6 +118,7 @@
   </div>
 </main>
 
+<!-- شاشة الماتريكس -->
 <div id="hackScreen">
   <div id="progressBar"><div id="progressFill"></div></div>
   <div id="exitHint"></div>
@@ -103,6 +131,17 @@
 
 <script>
 (function(){
+  // ================= إخفاء الشاشة الخضرا بعد 5 ثواني =================
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const splash = document.getElementById('splashScreen');
+      splash.classList.add('hide');
+      // إزالة العنصر نهائياً من الصفحة بعد ما يختفي عشان ما يعيق اللمس
+      setTimeout(() => splash.style.display = 'none', 800); 
+    }, 5000); // 5000 ملي ثانية = 5 ثواني بالضبط
+  });
+
+  // ================= كود شاشة الماتريكس الأساسية =================
   const playBtn = document.getElementById('playBtn');
   const hackScreen = document.getElementById('hackScreen');
   const hackLog = document.getElementById('hackLog');
