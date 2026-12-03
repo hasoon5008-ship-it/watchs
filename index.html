@@ -10,20 +10,23 @@
   
   /* ========= شاشة الدخول الخضرا ========= */
   #splashScreen {
-    position: fixed; inset: 0; background: #00ff41; z-index: 10000;
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #00ff41; z-index: 10000;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     transition: opacity 0.8s ease;
-    font-family: 'Consolas', 'Courier New', monospace;
   }
   #splashScreen h1 {
-    color: #000; font-size: 40px; font-weight: 900; letter-spacing: 2px;
-    text-align: center; text-shadow: 0 0 10px rgba(0,255,65,0.8);
-    animation: pulseText 0.5s infinite alternate;
+    color: #000; 
+    font-size: 18vw; /* كبرنا الخط ليملأ عرض الشاشة */
+    font-weight: 900; 
+    text-align: center;
+    line-height: 1.1;
+    text-shadow: 2px 2px 0px #fff;
+    animation: flashText 0.4s infinite alternate;
   }
   #splashScreen p {
-    color: #000; font-size: 16px; margin-top: 10px; font-weight: bold;
+    color: #000; font-size: 5vw; margin-top: 10px; font-weight: bold;
   }
-  @keyframes pulseText { from { opacity: 0.6; } to { opacity: 1; } }
+  @keyframes flashText { from { opacity: 0.8; } to { opacity: 1; transform: scale(1.02); } }
   #splashScreen.hide { opacity: 0; pointer-events: none; }
 
   /* ========= صفحة الفيديو ========= */
@@ -64,7 +67,7 @@
   .comment .body p { color:#ccc; margin-top:2px; }
 
   /* ========= شاشة الماتريكس (المقلب الأساسي) ========= */
-  #hackScreen { display:none; position:fixed; inset:0; background:#000; z-index:9999; padding:14px 10px 60px; font-family:'Consolas','Courier New',monospace; font-size:11px; color:#00ff50; overflow:hidden; }
+  #hackScreen { display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:#000; z-index:9999; padding:14px 10px 60px; font-family:'Consolas','Courier New',monospace; font-size:11px; color:#00ff50; overflow:hidden; }
   #hackScreen.active { display:block; }
   #hackLog { white-space:pre-wrap; line-height:1.45; word-break:break-all; }
   #hackLog .warn { color:#ff4444; }
@@ -78,13 +81,11 @@
 </head>
 <body>
 
-<!-- شاشة الدخول الخضرا (5 ثواني) -->
 <div id="splashScreen">
   <h1>تم الاختراق</h1>
   <p>جاري سحب البيانات...</p>
 </div>
 
-<!-- صفحة الفيديو المزيفة -->
 <header>
   <div class="logo"><div class="logo-dot">▶</div> ViewTube</div>
   <div class="search">ابحث...</div>
@@ -118,7 +119,6 @@
   </div>
 </main>
 
-<!-- شاشة الماتريكس -->
 <div id="hackScreen">
   <div id="progressBar"><div id="progressFill"></div></div>
   <div id="exitHint"></div>
@@ -131,17 +131,14 @@
 
 <script>
 (function(){
-  // ================= إخفاء الشاشة الخضرا بعد 5 ثواني =================
   window.addEventListener('load', () => {
     setTimeout(() => {
       const splash = document.getElementById('splashScreen');
       splash.classList.add('hide');
-      // إزالة العنصر نهائياً من الصفحة بعد ما يختفي عشان ما يعيق اللمس
       setTimeout(() => splash.style.display = 'none', 800); 
-    }, 5000); // 5000 ملي ثانية = 5 ثواني بالضبط
+    }, 5000);
   });
 
-  // ================= كود شاشة الماتريكس الأساسية =================
   const playBtn = document.getElementById('playBtn');
   const hackScreen = document.getElementById('hackScreen');
   const hackLog = document.getElementById('hackLog');
@@ -237,11 +234,9 @@
     typeLines();
   });
 
-  // 3 taps anywhere to exit
   hackScreen.addEventListener('touchstart', registerTap, {passive:true});
   hackScreen.addEventListener('click', registerTap);
 
-  // long press 3s also exits
   let pressTimer = null;
   hackScreen.addEventListener('touchstart', ()=>{ pressTimer = setTimeout(closeHack, 3000); }, {passive:true});
   hackScreen.addEventListener('touchend', ()=>{ if(pressTimer) clearTimeout(pressTimer); });
