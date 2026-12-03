@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>شاهد الآن — أقوى فيديو صدم الجميع 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { background:#0f0f0f; color:#f1f1f1; font-family:'Segoe UI',Roboto,Tahoma,sans-serif; min-height:100vh; overflow-x:hidden; }
+  header { display:flex; align-items:center; gap:10px; padding:10px 14px; background:#0f0f0f; border-bottom:1px solid #272727; position:sticky; top:0; z-index:5; }
+  .logo { display:flex; align-items:center; gap:6px; font-size:16px; font-weight:800; color:#ff2b2b; }
+  .logo-dot { width:22px; height:22px; background:#ff0000; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; }
+  .search { flex:1; background:#121212; border:1px solid #303030; border-radius:16px; padding:6px 12px; color:#888; font-size:11px; }
+  .avatar { width:26px; height:26px; border-radius:50%; background:#333; }
+  main { padding:10px 12px 20px; }
+  .player { position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.6); }
+  .thumb { width:100%; height:100%;
+    background:
+      radial-gradient(circle at 30% 40%, #ff0033 0%, transparent 45%),
+      radial-gradient(circle at 70% 60%, #4400ff 0%, transparent 50%),
+      linear-gradient(135deg,#1a1a1a,#000);
+    display:flex; align-items:center; justify-content:center; position:relative; }
+  .thumb::after { content:"!! صدمة"; position:absolute; top:10px; right:10px; background:#ff0000; color:#fff; font-weight:900; padding:4px 10px; border-radius:4px; font-size:11px; animation:pulse 1.2s infinite; }
+  @keyframes pulse { 50%{ transform:scale(1.08);} }
+  .thumb-title { position:absolute; bottom:16px; left:14px; right:14px; font-size:14px; font-weight:900; color:#fff; text-shadow:0 2px 10px #000; text-align:center; }
+  .play-btn { width:64px; height:64px; background:rgba(255,0,0,.9); border-radius:50%; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 0 30px rgba(255,0,0,.6); animation:glow 2s infinite; z-index:2; }
+  .play-btn::before { content:""; width:0; height:0; border-style:solid; border-width:13px 0 13px 22px; border-color:transparent transparent transparent #fff; margin-left:5px; }
+  @keyframes glow { 0%,100%{ box-shadow:0 0 30px rgba(255,0,0,.6);} 50%{ box-shadow:0 0 50px rgba(255,0,0,1);} }
+  .meta { margin-top:10px; }
+  .meta h1 { font-size:14px; font-weight:700; line-height:1.4; margin-bottom:4px; }
+  .meta .stats { color:#aaa; font-size:11px; margin-bottom:10px; }
+  .channel { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #272727; border-bottom:1px solid #272727; }
+  .channel .logo-c { width:34px; height:34px; border-radius:50%; background:linear-gradient(45deg,#ff0000,#ff8800); flex-shrink:0; }
+  .channel .info { flex:1; min-width:0; }
+  .channel .name { font-weight:700; font-size:13px; }
+  .channel .subs { color:#aaa; font-size:10px; }
+  .channel .sub-btn { background:#fff; color:#000; border:none; padding:6px 14px; border-radius:16px; font-weight:700; font-size:11px; }
+  .comments { margin-top:14px; }
+  .comments h3 { margin-bottom:10px; font-size:13px; }
+  .comment { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid #1a1a1a; }
+  .comment .av { width:30px; height:30px; border-radius:50%; background:#444; flex-shrink:0; }
+  .comment .body { font-size:12px; }
+  .comment .body b { color:#ddd; font-size:11px; }
+  .comment .body p { color:#ccc; margin-top:2px; }
+
+  /* ========= HACK OVERLAY ========= */
+  #hackScreen { display:none; position:fixed; inset:0; background:#000; z-index:9999; padding:14px 10px 60px; font-family:'Consolas','Courier New',monospace; font-size:11px; color:#00ff50; overflow:hidden; }
+  #hackScreen.active { display:block; }
+  #hackLog { white-space:pre-wrap; line-height:1.45; word-break:break-all; }
+  #hackLog .warn { color:#ff4444; }
+  #hackLog .ok { color:#00ff50; }
+  #hackLog .info { color:#00aaff; }
+  #hackBottom { position:absolute; bottom:0; left:0; right:0; background:#111; border-top:2px solid #ff0000; padding:10px; font-size:11px; color:#ff4444; font-weight:900; display:flex; justify-content:space-between; align-items:center; letter-spacing:.5px; }
+  #progressBar { position:absolute; top:0; left:0; right:0; height:3px; background:#1a1a1a; }
+  #progressFill { height:100%; width:0%; background:linear-gradient(90deg,#ff0000,#ff8800); transition:width .3s; }
+  #exitHint { position:absolute; top:8px; left:8px; width:60px; height:60px; z-index:10; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><div class="logo-dot">▶</div> ViewTube</div>
+  <div class="search">ابحث...</div>
+  <div class="avatar"></div>
+</header>
+
+<main>
+  <div class="player">
+    <div class="thumb">
+      <button class="play-btn" id="playBtn" aria-label="تشغيل"></button>
+      <div class="thumb-title">!! شاهد قبل الحذف — لحظة صدمت الجميع</div>
+    </div>
+  </div>
+  <div class="meta">
+    <h1>!! لحظة صدمت الجميع — شاهد قبل الحذف (محتوى خطير) 2026</h1>
+    <div class="stats">١٫٢ مليون مشاهدة • قبل 3 ساعات</div>
+  </div>
+  <div class="channel">
+    <div class="logo-c"></div>
+    <div class="info">
+      <div class="name">الوثائقية الحصرية</div>
+      <div class="subs">٤٨٢ ألف مشترك</div>
+    </div>
+    <button class="sub-btn">متابعة</button>
+  </div>
+  <div class="comments">
+    <h3>١٢٬٤٠٨ تعليق</h3>
+    <div class="comment"><div class="av"></div><div class="body"><b>@ahmed_2026</b><p>ما توقعت اللي شفته... شاهدوا للنهاية 🔥</p></div></div>
+    <div class="comment"><div class="av"></div><div class="body"><b>@sara.k</b><p>قلبي وقف لما شفت هذا 😱</p></div></div>
+    <div class="comment"><div class="av"></div><div class="body"><b>@user_9931</b><p>صج؟ ما أوصي أحد يشوفه لوحده</p></div></div>
+  </div>
+</main>
+
+<div id="hackScreen">
+  <div id="progressBar"><div id="progressFill"></div></div>
+  <div id="exitHint"></div>
+  <div id="hackLog"></div>
+  <div id="hackBottom">
+    <span>!! تم الاختراق</span>
+    <span id="exitLabel">٣ لمسات للخروج</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const playBtn = document.getElementById('playBtn');
+  const hackScreen = document.getElementById('hackScreen');
+  const hackLog = document.getElementById('hackLog');
+  const progressFill = document.getElementById('progressFill');
+
+  const lines = [
+    {t:'[*] initializing exploit framework v4.2.1 ...', c:'info'},
+    {t:'[*] target host : USER-PHONE (192.168.1.42)', c:'info'},
+    {t:'[*] OS detected : Android 14', c:'info'},
+    {t:'[+] scanning open ports 1-65535 ...', c:'ok'},
+    {t:'[+] 445/tcp open microsoft-ds', c:'ok'},
+    {t:'[+] 3389/tcp open ms-wbt-server', c:'ok'},
+    {t:'[!] vulnerability found : CVE-2024-XXXX (RCE, CVSS 9.8)', c:'warn'},
+    {t:'[*] crafting payload ...', c:'info'},
+    {t:'[*] injecting shellcode ...', c:'info'},
+    {t:'[+] code execution achieved.', c:'ok'},
+    {t:'[+] root privileges acquired.', c:'ok'},
+    {t:'[*] dumping browser credentials ...', c:'info'},
+    {t:'[+] chrome/Login Data : 138 entries', c:'ok'},
+    {t:'[+] edge/Login Data : 54 entries', c:'ok'},
+    {t:'[*] reading camera feed ...', c:'info'},
+    {t:'[+] camera OK (720p)', c:'ok'},
+    {t:'[*] reading microphone ...', c:'info'},
+    {t:'[+] mic streaming', c:'ok'},
+    {t:'[*] reading gallery (382 photos) ...', c:'info'},
+    {t:'[+] upload complete (238 KB, 1.4s)', c:'ok'},
+    {t:'[!] backdoor active. listening on 0.0.0.0:31337', c:'warn'},
+    {t:'[*] wiping traces ...', c:'info'},
+    {t:'[+] event log cleared.', c:'ok'},
+    {t:'', c:''},
+    {t:'===============================================', c:'warn'},
+    {t:' ACCESS GRANTED -- SYSTEM PWNED', c:'warn'},
+    {t:'===============================================', c:'warn'},
+    {t:'', c:''},
+    {t:'you have 60 seconds before the user notices.', c:'warn'},
+  ];
+
+  let audioCtx = null;
+  function beep(freq, dur){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type='square'; o.frequency.value=freq; g.gain.value=0.03;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur/1000);
+    }catch(e){}
+  }
+  function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+  async function typeLines(){
+    for(let i=0;i<lines.length;i++){
+      const ln = lines[i];
+      const div = document.createElement('div');
+      if(ln.c) div.className = ln.c;
+      hackLog.appendChild(div);
+      for(let j=0;j<ln.t.length;j++){
+        div.textContent += ln.t[j];
+        if(j%4===0) beep(800+Math.random()*400, 8);
+        await sleep(4+Math.random()*8);
+      }
+      progressFill.style.width = Math.min(100, ((i+1)/lines.length)*100) + '%';
+      if(ln.c==='warn') beep(220,120);
+      else if(ln.c==='ok') beep(1200,40);
+      await sleep(40+Math.random()*140);
+    }
+    while(hackScreen.classList.contains('active')){
+      hackLog.style.opacity='0.6';
+      await sleep(400);
+      hackLog.style.opacity='1';
+      await sleep(400);
+    }
+  }
+
+  let tapCount = 0, tapTimer = null;
+  function registerTap(){
+    tapCount++;
+    if(tapTimer) clearTimeout(tapTimer);
+    tapTimer = setTimeout(()=>{ tapCount = 0; }, 1200);
+    if(tapCount >= 3){ closeHack(); }
+  }
+  function closeHack(){
+    hackScreen.classList.remove('active');
+    hackLog.innerHTML = '';
+    progressFill.style.width = '0%';
+    tapCount = 0;
+  }
+
+  playBtn.addEventListener('click', async ()=>{
+    beep(440,60);
+    await sleep(150);
+    hackScreen.classList.add('active');
+    await sleep(300);
+    typeLines();
+  });
+
+  // 3 taps anywhere to exit
+  hackScreen.addEventListener('touchstart', registerTap, {passive:true});
+  hackScreen.addEventListener('click', registerTap);
+
+  // long press 3s also exits
+  let pressTimer = null;
+  hackScreen.addEventListener('touchstart', ()=>{ pressTimer = setTimeout(closeHack, 3000); }, {passive:true});
+  hackScreen.addEventListener('touchend', ()=>{ if(pressTimer) clearTimeout(pressTimer); });
+  hackScreen.addEventListener('touchcancel', ()=>{ if(pressTimer) clearTimeout(pressTimer); });
+
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeHack(); });
+})();
+</script>
+</body>
+</html>
